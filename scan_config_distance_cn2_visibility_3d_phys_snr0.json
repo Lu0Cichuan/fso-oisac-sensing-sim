@@ -1,0 +1,20 @@
+{
+  "scan_name": "distance_cn2_visibility_3d_phys_snr0",
+  "outdir": "outputs/scan_distance_cn2_visibility_3d_phys_snr0",
+  "seed": 20260401,
+  "trials_per_point": 2,
+  "max_workers": 12,
+  "resume": true,
+  "checkpoint_every": 50,
+  "retry_failed": 2,
+  "allow_resume_mismatch": false,
+  "ber_threshold": 1e-6,
+  "metrics": ["ber_mean", "ber_p90", "ber_min", "ber_max"],
+  "axes": [
+    { "name": "distance_m", "mode": "arange", "start": 500, "stop": 2500, "step": 100 },
+    { "name": "cn2", "mode": "logspace", "start_exp": -18, "stop_exp": -12, "num": 37 },
+    { "name": "visibility_km", "mode": "arange", "start": 20, "stop": 0, "step": -1 },
+    { "name": "snr_db", "values": [0] }
+  ]
+}
+

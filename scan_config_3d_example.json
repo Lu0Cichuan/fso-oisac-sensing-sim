@@ -1,0 +1,33 @@
+{
+  "scan_name": "distance_cn2_snr_3d",
+  "outdir": "outputs/automation_scans_3d",
+  "seed": 20260410,
+  "trials_per_point": 4,
+  "max_workers": 4,
+  "resume": true,
+  "checkpoint_every": 10,
+  "retry_failed": 2,
+  "allow_resume_mismatch": false,
+  "ber_threshold": 1e-6,
+  "metrics": ["ber_mean", "ber_p90", "ber_min", "ber_max"],
+  "axes": [
+    {
+      "name": "distance_m",
+      "mode": "linspace",
+      "start": 500,
+      "stop": 1500,
+      "num": 5
+    },
+    {
+      "name": "cn2",
+      "mode": "logspace",
+      "start_exp": -15,
+      "stop_exp": -13,
+      "num": 5
+    },
+    {
+      "name": "snr_db",
+      "values": [4, 6, 8, 10]
+    }
+  ]
+}

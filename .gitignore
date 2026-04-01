@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Project outputs / artifacts
+outputs/
+archives/
+
+# Generated figures/reports (often produced by scripts)
+phase*_*.png
+phase*_*.csv
+phase*.png
+phase*.csv
+final_report.md
+phase5_core_data.md
+phase5_core_data.csv
+

@@ -1,0 +1,42 @@
+{
+  "steps": [
+    "phase1",
+    "phase2",
+    "phase3",
+    "phase4_demo",
+    "phase4_cn2",
+    "phase4_heatmap",
+    "phase5",
+    "phase5_mc",
+    "phase5_table",
+    "report"
+  ],
+  "outdir": "outputs/default_run",
+  "no_plots": false,
+  "fail_fast": false,
+  "system": {
+    "rb_bps": 10000000000.0,
+    "oversampling": 4,
+    "distance_m": 1000.0,
+    "num_subbands": 4,
+    "sf": 31,
+    "bits_per_frame": 16384,
+    "tx_power_w": 0.02,
+    "rx_aperture_gain": 1.0,
+    "visibility_km": 5.0,
+    "cn2": 1e-14,
+    "srrc_rolloff": 0.2,
+    "srrc_span_symbols": 8,
+    "equalizer_mode": "mmse",
+    "rng_seed": 42
+  },
+  "constants": {
+    "c": 299792458.0,
+    "wavelength_m": 0.00000155,
+    "refractive_index_structure_default": 1e-14,
+    "q_e": 1.602176634e-19,
+    "k_b": 1.380649e-23,
+    "temperature_k": 300.0
+  }
+}
+

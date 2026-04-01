@@ -1,0 +1,20 @@
+rb_bps: 1.0e10
+oversampling: 4
+distance_m: 1000.0
+num_subbands: 4
+sf: 31
+bits_per_frame: 16384
+tx_power_w: 0.02
+visibility_km: 5.0
+cn2: 1.0e-14
+srrc_rolloff: 0.2
+srrc_span_symbols: 8
+rng_seed: 42
+constants:
+  c: 299792458.0
+  wavelength_m: 1.55e-6
+  refractive_index_structure_default: 1.0e-14
+  q_e: 1.602176634e-19
+  k_b: 1.380649e-23
+  temperature_k: 300.0
+
