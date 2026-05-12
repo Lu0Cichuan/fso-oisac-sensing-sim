@@ -127,12 +127,14 @@ def sync_and_equalize_mcap_dsss(
             pre_syms_rx = dsss_despread(pre_chips_aligned, pn=pn, sf=sf)
             g_hat = _ls_block_gain(pre_syms_rx, x, eps=eps)
 
-            if equalizer_mode == "mmse":
+            if equalizer_mode == "none":
+                g_eff = 1.0 + 0j
+            elif equalizer_mode == "mmse":
                 g_eff = _effective_gain_mmse(g_hat, y=pre_syms_rx, x=x, eps=eps)
             elif equalizer_mode == "clip":
                 g_eff = _effective_gain_clip(g_hat, g_min=0.1, g_max=10.0, eps=eps)
             else:
-                raise ValueError("equalizer_mode must be 'clip' or 'mmse'")
+                raise ValueError("equalizer_mode must be 'none', 'clip', or 'mmse'")
 
             # Choose offset/timing_phase that makes equalized preamble closest to expectation.
             pre_syms_rx_eq = pre_syms_rx / (g_eff if abs(g_eff) > eps else 1.0 + 0j)

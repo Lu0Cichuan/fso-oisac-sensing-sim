@@ -6,22 +6,23 @@ import numpy as np
 def srrc_pulse(alpha: float, sps: int, span_symbols: int) -> np.ndarray:
     n = np.arange(-span_symbols * sps, span_symbols * sps + 1, dtype=float)
     t = n / sps
-    h = np.zeros_like(t)
     eps = 1e-12
-    for idx, ti in enumerate(t):
-        if abs(ti) < eps:
-            h[idx] = 1.0 - alpha + 4 * alpha / np.pi
-        elif abs(abs(4 * alpha * ti) - 1.0) < 1e-8:
-            h[idx] = (alpha / np.sqrt(2)) * (
-                (1 + 2 / np.pi) * np.sin(np.pi / (4 * alpha))
-                + (1 - 2 / np.pi) * np.cos(np.pi / (4 * alpha))
-            )
-        else:
-            num = np.sin(np.pi * ti * (1 - alpha)) + 4 * alpha * ti * np.cos(
-                np.pi * ti * (1 + alpha)
-            )
-            den = np.pi * ti * (1 - (4 * alpha * ti) ** 2)
-            h[idx] = num / den
+    # General formula (vectorized for all t)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        num = np.sin(np.pi * t * (1 - alpha)) + 4 * alpha * t * np.cos(
+            np.pi * t * (1 + alpha)
+        )
+        den = np.pi * t * (1 - (4 * alpha * t) ** 2)
+        h = num / den
+    # Edge case: |4*alpha*t| ≈ 1 → denominator ~ 0, use limit formula
+    mask_edge = np.abs(np.abs(4 * alpha * t) - 1.0) < 1e-8
+    h[mask_edge] = (alpha / np.sqrt(2)) * (
+        (1 + 2 / np.pi) * np.sin(np.pi / (4 * alpha))
+        + (1 - 2 / np.pi) * np.cos(np.pi / (4 * alpha))
+    )
+    # Zero case: t ≈ 0 → use L'Hôpital limit
+    mask_zero = np.abs(t) < eps
+    h[mask_zero] = 1.0 - alpha + 4 * alpha / np.pi
     h /= np.sqrt(np.sum(h**2))
     return h
 

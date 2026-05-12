@@ -19,7 +19,7 @@
     "oversampling": 4,
     "distance_m": 1000.0,
     "num_subbands": 4,
-    "sf": 31,
+    "sf": 7,
     "bits_per_frame": 16384,
     "tx_power_w": 0.02,
     "rx_aperture_gain": 1.0,
